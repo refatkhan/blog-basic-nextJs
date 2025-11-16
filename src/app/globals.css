@@ -1,26 +1,70 @@
 @import "tailwindcss";
-
+@import "tailwindcss/preflight";
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Rose palette (main brand) */
+  --brand-900: #7a4f52;
+  --brand-700: #a56a6e;
+  --brand-500: #c98e92;
+  --brand-300: #f2d6d8;
+  --brand-200: #fbedee;
+  --brand-100: #fff6f7;
+
+  /* Warm Beige (secondary) */
+  --warm-500: #d4c3ae;
+  --warm-400: #eadfcc;
+
+  /* Defaults */
+  --bg-default: var(--brand-100);
+  --text-default: #2e2e2e;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-default);
+  color: var(--text-default);
+  font-family: Inter, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes floatUp {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes floatDown {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(12px);
+  }
+}
+
+@keyframes slowRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) translateY(0px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) translateY(-10px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4) translateY(0px);
+  }
 }
